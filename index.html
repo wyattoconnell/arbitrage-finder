@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Arbitrage Finder — US (NBA/NCAAB/NFL/NCAAF)</title>
+  <style>
+    :root { --bg:#0f1115; --panel:#171a22; --text:#e8ecf1; --muted:#a6b0c0; --accent:#4ea1ff; --border:#2a2f3a; --good:#7cff6b; --warn:#ffd166; }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+    header{padding:16px 20px;border-bottom:1px solid var(--border);background:var(--panel)}
+    h1{margin:0 0 6px;font-size:20px}
+    p{margin:0;color:var(--muted);font-size:13px}
+    main{padding:16px;display:flex;flex-direction:column;gap:12px}
+    .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    button{padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:#111522;color:var(--text);cursor:pointer}
+    button:hover{border-color:var(--accent)}
+    .pill{padding:4px 8px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12px}
+    .status{color:var(--muted);font-size:13px}
+    #results{display:grid;gap:14px}
+    .card{border:1px solid var(--border);border-radius:14px;background:#10141b;overflow:hidden}
+    .head{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border);background:#0c1016}
+    .evt{font-weight:700}
+    .meta{color:var(--muted);font-size:12px}
+    .edge{font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:#0f141d}
+    .edge.good{color:var(--good);border-color:#2e5536;background:#0d1d12}
+    .edge.ok{color:#9ae6b4}
+    .body{padding:12px 14px;display:grid;gap:10px}
+    .legs{display:grid;gap:8px}
+    .leg{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:#0f131a}
+    .leg .left{display:flex;gap:10px;align-items:center}
+    .book{font-weight:700}
+    .badge{padding:2px 6px;border:1px solid var(--border);border-radius:6px;font-size:11px;color:var(--muted)}
+    .odds{font-variant-numeric:tabular-nums}
+    .stakebar{height:14px;border-radius:8px;background:#0d1220;display:flex;overflow:hidden;border:1px solid var(--border)}
+    .stakechunk{height:100%}
+    .stakeinfo{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}
+    .market{font-weight:700}
+    .note{color:var(--muted);font-size:12px}
+    @media (min-width: 900px){ #results{grid-template-columns: 1fr 1fr;} }
+    @media (min-width: 1400px){ #results{grid-template-columns: 1fr 1fr 1fr;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Arbitrage Finder — US</h1>
+    <p>Scans NBA, NCAAB, NFL, NCAAF for H2H / Spreads / Totals and shows sure-bets only.</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <button id="fetchBtn">Find Arbitrages</button>
+      <span class="pill">Region: US</span>
+      <span class="pill">Markets: H2H, Spreads, Totals</span>
+      <span class="status" id="status">Ready.</span>
+    </div>
+    <div id="results"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
